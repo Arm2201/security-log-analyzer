@@ -1,14 +1,25 @@
+import sys
+
 from parser import parse_log
-from detector import detect_brute_force
+from detector import detect_brute_force, detect_targeted_accounts
+from report import generate_report, save_text_report
+
 
 def main():
-    events = parse_log("sample_logs/auth.log")
+    if len(sys.argv) != 2:
+        print("Usage: python analyzer.py <log_file>")
+        return
 
-    print(len(events))
+    log_file = sys.argv[1]
 
-    failed_attempts = detect_brute_force(events)
+    events = parse_log(log_file)
 
-    print(failed_attempts)
+    alerts = []
+    alerts.extend(detect_brute_force(events))
+    alerts.extend(detect_targeted_accounts(events))
+
+    generate_report(events, alerts)
+    save_text_report(events, alerts)
 
 if __name__ == "__main__":
     main()
