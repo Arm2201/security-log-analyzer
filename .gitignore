@@ -1,4 +1,7 @@
 venv/
 __pycache__/
 *.pyc
-reports/
+
+reports/*.txt
+reports/*.json
+reports/*.csv
