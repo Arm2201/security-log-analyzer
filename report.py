@@ -1,3 +1,6 @@
+import os
+import json
+import csv
 def generate_report(events, alerts):
     total_events = len(events)
 
@@ -50,22 +53,61 @@ def generate_report(events, alerts):
 
 
 def save_text_report(events, alerts):
+    os.makedirs("reports", exist_ok=True)
+
     with open("reports/security_report.txt", "w") as file:
+
         file.write("SECURITY LOG ANALYSIS REPORT\n")
-        file.write("=" * 40 + "\n\n")
+        file.write("=" * 50 + "\n\n")
 
         file.write(f"Total Events: {len(events)}\n")
         file.write(f"Alerts: {len(alerts)}\n\n")
 
         for alert in alerts:
-            file.write(f"{alert['type']}\n")
+
+            file.write(f"Type: {alert['type']}\n")
 
             if "ip" in alert:
-                file.write(f"IP: {alert['ip']}\n")
+                file.write(f"IP Address: {alert['ip']}\n")
 
             if "user" in alert:
-                file.write(f"User: {alert['user']}\n")
+                file.write(f"Username: {alert['user']}\n")
 
             file.write(f"Attempts: {alert['attempts']}\n")
             file.write(f"Risk: {alert['risk']}\n")
-            file.write("\n")
+            file.write("-" * 40 + "\n")
+
+
+def save_json_report(events, alerts):
+    report = {
+        "summary": {
+            "total_events": len(events),
+            "total_alerts": len(alerts)
+        },
+        "alerts": alerts
+    }
+
+    with open("reports/security_report.json", "w") as file:
+        json.dump(report, file, indent=4)
+
+
+def save_csv_report(alerts):
+    with open("reports/security_report.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+
+        writer.writerow([
+            "Type",
+            "IP Address",
+            "Username",
+            "Attempts",
+            "Risk"
+        ])
+
+        for alert in alerts:
+            writer.writerow([
+                alert.get("type", ""),
+                alert.get("ip", ""),
+                alert.get("user", ""),
+                alert.get("attempts", ""),
+                alert.get("risk", "")
+            ])
