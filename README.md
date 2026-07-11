@@ -100,3 +100,7 @@ Risk: HIGH
 - Add more detection rules
 - Integrate with SIEM platforms
 - Add automated testing
+
+
+
+<img width="363" height="348" alt="Screenshot 2026-07-11 213350" src="https://github.com/user-attachments/assets/f6582513-5289-4fe6-a481-0974f8fb980b" />
