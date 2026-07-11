@@ -44,15 +44,31 @@ Clone the repository:
 
 ```bash
 git clone <your-repository-url>
+```
 
+Navigate into the project:
+
+```bash
 cd security-log-analyzer
+```
 
+Create a virtual environment:
+
+```bash
 python -m venv venv
+```
 
+Activate it:
+
+```bash
 source venv/bin/activate
+```
 
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
-
+```
 
 ## Usage
 
@@ -60,7 +76,7 @@ Run the analyzer:
 
 ```bash
 python analyzer.py sample_logs/auth.log
-
+```
 
 ## Example Output
 
