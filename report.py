@@ -1,25 +1,24 @@
 import os
 import json
 import csv
+
+
 def generate_report(events, alerts):
     total_events = len(events)
 
     successful = 0
     failed = 0
+    unique_ips = set()
+    unique_users = set()
 
     for event in events:
+        unique_ips.add(event["ip"])
+        unique_users.add(event["user"])
+
         if event["status"] == "SUCCESS":
             successful += 1
         else:
             failed += 1
-
-            unique_ips = set()
-            unique_users = set()
-
-            for event in events:
-                unique_ips.add(event["ip"])
-                unique_users.add(event["user"])
-    
 
     print("=" * 50)
     print("      SECURITY LOG ANALYSIS REPORT")
@@ -92,6 +91,8 @@ def save_json_report(events, alerts):
 
 
 def save_csv_report(alerts):
+    os.makedirs("reports", exist_ok=True)
+
     with open("reports/security_report.csv", "w", newline="") as file:
         writer = csv.writer(file)
 
